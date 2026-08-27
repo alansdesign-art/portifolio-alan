@@ -12,6 +12,82 @@
   }
 
   .portfolio-btn {
-    @apply inline-flex items-center gap-2 rounded-2xl bg-lime hover:bg-[#F1FFA7] transition-colors duration-200 px-5 py-[18px] text-base font-display font-medium text-text-primary w-fit;
+    @apply inline-flex items-center gap-2 rounded-2xl bg-lime hover:bg-[#F1FFA7] transition-colors duration-200 px-5 py-[18px] text-base leading-none font-display font-medium text-text-primary w-fit;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#home {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(56px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.logo-lime path,
+.logo-lime polygon,
+.logo-lime rect {
+  fill: #d9fd18;
+}
+
+@keyframes logo-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.logo-marquee-track {
+  animation: logo-marquee 42s linear infinite;
+}
+
+@media (min-width: 768px) {
+  .nav-glass {
+    backdrop-filter: url(#glass-distortion) blur(3px) saturate(160%);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee-track {
+    animation: none;
   }
 }
